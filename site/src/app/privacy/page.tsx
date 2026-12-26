@@ -26,6 +26,7 @@ export default function Privacy() {
               <Point icon="search"><T k="privacy.stays.search" /></Point>
               <Point icon="memory"><T k="privacy.stays.remember" /></Point>
               <Point icon="people"><T k="privacy.stays.name" /></Point>
+              <Point icon="memory"><T k="privacy.stays.hints" /></Point>
             </ul>
           </Part>
           <Part icon="place" tone="gold" title="privacy.near">

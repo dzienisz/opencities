@@ -1183,6 +1183,21 @@ async function start(el: HTMLElement, { place: id, base = "https://opencities.de
       const hit = pick(caster.ray, [...solids(), ...(streaming ? mapWalls() : walls())], city.ground);
       choose(hit?.id || null);
     },
+    /** A building with a page in front of the person roaming, and where it is on the screen, from -1 to 1 each way. `keep` is the one from last time, which stays for as long as it is in view. */
+    spot(keep?: string) {
+      if (!person || gone()) return null;
+      const v = new THREE.Vector3();
+      const seen = (o: Solid) => { const far = o.box.getCenter(v).distanceTo(camera.position); v.project(camera); return far > 25 && far < 500 && v.z < 1 && Math.abs(v.x) < 0.8 && v.y > -0.5 && v.y < 0.7 ? { id: o.id, x: v.x, y: v.y, far } : null; };
+      let best: NonNullable<ReturnType<typeof seen>> | null = null;
+      for (const o of solids()) {
+        const at = o.id ? seen(o) : null;
+        if (!at) continue;
+        if (o.id === keep) return at;
+        // The closest one near the middle, so the way there is short.
+        if (!best || at.far * (1 + Math.abs(at.x)) < best.far * (1 + Math.abs(best.x))) best = at;
+      }
+      return best;
+    },
     /** Shows the stops of a tour as numbered pins. `seen` holds the ids already visited, and `aim` the one someone is on the way to, which shows its name. */
     tour(stops: Landmark[], seen: string[] = [], aim: string | null = null) {
       if (gone()) return;

@@ -90,6 +90,7 @@ OpenCities takes no side on which country a place belongs to. The same rule hold
 | `packages/opencities/src/builder` | Turns open map data into a place |
 | `packages/opencities/src/check.mjs` | The checks |
 | `site/` | opencities.dev (Next.js) |
+| `site/src/components/guide.tsx` | The hints of a first visit, as small speech bubbles: the Roam button, then a jump, then a building to click. Each one goes away when someone does what it asks, and a browser sees them only once. Roaming never goes to full screen by itself: only the full screen button does. On a phone the panel waits out of sight while someone roams, until they choose a building |
 | `site/src/lib/claims.ts` | Reads which places people are building now from the open issues and pull requests, for the search and the list of places |
 | `site/src/i18n/` | Every word on the site, one file per language |
 | `live/` | The small Cloudflare server that lets people who roam the same map see each other. `live/src/rules.ts` holds the message format, the limits and the list of emoji. See [live/README.md](live/README.md) |
